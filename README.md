@@ -127,7 +127,7 @@ npm run build
 
 这是一个静态前端项目，生产部署只需要发布 `dist/` 目录即可。可以使用 Nginx、Caddy、对象存储静态网站或其他静态托管服务。
 
-由于项目使用 `BrowserRouter`，服务器必须将未命中的前端路由回退到 `index.html`。Nginx 示例：
+项目使用 `HashRouter`，适合部署到不支持 SPA 404 回退的静态托管平台。模块和课程页面通过 `#/` 片段直接访问，例如 `/#/module/ai-group`；服务器始终只需返回根路径的 `index.html`。如果改回 `BrowserRouter`，服务器必须将未命中的前端路由回退到 `index.html`，Nginx 示例：
 
 ```nginx
 server {
